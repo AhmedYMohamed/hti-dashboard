@@ -15,14 +15,14 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
   bool isLoading = false;
   final formKey = GlobalKey<FormState>();
 
-  TextEditingController emailController = TextEditingController();
+  TextEditingController nationalIdController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
   bool _obscurePassword = true;
 
   @override
   void dispose() {
-    emailController.dispose();
+    nationalIdController.dispose();
     passwordController.dispose();
     super.dispose();
   }
@@ -138,8 +138,8 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                         ),
                         const SizedBox(height: 40),
 
-                        // Email Field
-                        _EmailField(controller: emailController),
+                        // National ID Field
+                        _NationalIdField(controller: nationalIdController),
                         const SizedBox(height: 20),
 
                         // Password Field
@@ -186,7 +186,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
                           onPressed: () {
                             if (formKey.currentState!.validate()) {
                               context.read<LoginCubit>().loginUser(
-                                email: emailController.text,
+                                nationalId: nationalIdController.text,
                                 password: passwordController.text,
                               );
                             }
@@ -221,34 +221,34 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
 
 // Extracted widgets for better performance
 
-class _EmailField extends StatelessWidget {
+class _NationalIdField extends StatelessWidget {
   final TextEditingController controller;
 
-  const _EmailField({required this.controller});
+  const _NationalIdField({required this.controller});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return 'Please enter your email';
+          return 'Please enter your National ID';
         }
-        if (!value.contains('@')) {
-          return 'Please enter a valid email';
+        if (value.length != 14 || int.tryParse(value) == null) {
+          return 'National ID must be exactly 14 digits';
         }
         return null;
       },
       controller: controller,
-      keyboardType: TextInputType.emailAddress,
+      keyboardType: TextInputType.number,
       decoration: InputDecoration(
-        hintText: 'Enter Email',
+        hintText: 'Enter National ID',
         hintStyle: const TextStyle(
           fontFamily: 'inter',
           fontSize: 16,
           fontWeight: FontWeight.w400,
           color: Color(0xff77767C),
         ),
-        prefixIcon: const Icon(Icons.email_outlined, color: Color(0xffC1C1C3)),
+        prefixIcon: const Icon(Icons.badge_outlined, color: Color(0xffC1C1C3)),
         filled: true,
         fillColor: const Color(0xffF3F3F5),
         enabledBorder: OutlineInputBorder(

@@ -16,7 +16,7 @@ class AnalyticsLineCubit extends Cubit<AnalyticsLineState> {
     emit(AnalyticsLineLoading());
     try {
       final response = await _dio.get(
-        'https://moi-reporting-app-f2hwfsdaddexgcak.germanywestcentral-01.azurewebsites.net/api/v1/admin/dashboard/hot/monthly-category-breakdown', // replace with your URL
+        'https://moi-app-v2-c0bxdabgf7eteaab.israelcentral-01.azurewebsites.net/api/v1/admin/dashboard/hot/monthly-category-breakdown', // replace with your URL
         options: Options(
           headers: {
             "accept": "application/json",

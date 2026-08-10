@@ -17,6 +17,7 @@ class CreateUserDialog extends StatefulWidget {
 
 class _CreateUserDialogState extends State<CreateUserDialog> {
   final _formKey = GlobalKey<FormState>();
+  final _nationalIdController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _phoneNumberController = TextEditingController();
@@ -25,6 +26,7 @@ class _CreateUserDialogState extends State<CreateUserDialog> {
 
   @override
   void dispose() {
+    _nationalIdController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _phoneNumberController.dispose();
@@ -88,8 +90,39 @@ class _CreateUserDialogState extends State<CreateUserDialog> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Email field
-                      TextFormField(
+                        // National ID field
+                        TextFormField(
+                          controller: _nationalIdController,
+                          keyboardType: TextInputType.number,
+                          enabled: !isLoading,
+                          decoration: InputDecoration(
+                            labelText: 'National ID',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            prefixIcon: const Icon(Icons.badge, color: Colors.blue),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: const BorderSide(
+                                color: Colors.blue,
+                                width: 2,
+                              ),
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter a National ID';
+                            }
+                            if (value.length != 14 || int.tryParse(value) == null) {
+                              return 'National ID must be exactly 14 digits';
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Email field
+                        TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         enabled: !isLoading,
@@ -237,6 +270,7 @@ class _CreateUserDialogState extends State<CreateUserDialog> {
                           final apiRole = _mapRoleToApi(_selectedRole);
                           context.read<SignUpCubit>().createNewUser(
                                 email: _emailController.text.trim(),
+                                nationalId: _nationalIdController.text.trim(),
                                 password: _passwordController.text,
                                 phoneNumber: _phoneNumberController.text.trim(),
                                 role: apiRole,

@@ -17,6 +17,7 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+  TextEditingController nationalIdController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController phoneNumberController = TextEditingController();
@@ -90,6 +91,45 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         ),
                       ),
                       const SizedBox(height: 24),
+
+                      // National ID Field
+                      TextFormField(
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter your National ID';
+                          }
+                          if (value.length != 14 || int.tryParse(value) == null) {
+                            return 'National ID must be exactly 14 digits';
+                          }
+                          return null;
+                        },
+                        keyboardType: TextInputType.number,
+                        controller: nationalIdController,
+                        decoration: InputDecoration(
+                          hintText: 'Enter National ID',
+                          hintStyle: TextStyle(
+                            fontFamily: 'inter',
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xff77767C),
+                          ),
+                          prefixIcon: Icon(
+                            Icons.badge_outlined,
+                            color: Color(0xffC1C1C3),
+                          ),
+                          filled: true,
+                          fillColor: Color(0xffF3F3F5),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Color(0xFFD7D7D7)),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(color: Color(0xFFD7D7D7)),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
 
                       TextFormField(
                         validator: (value) {
@@ -219,6 +259,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               if (fromkey.currentState!.validate()) {
                                 context.read<SignUpCubit>().createNewUser(
                                   email: emailController.text,
+                                  nationalId: nationalIdController.text,
                                   password: passwordController.text,
                                   phoneNumber: phoneNumberController.text,
                                 );

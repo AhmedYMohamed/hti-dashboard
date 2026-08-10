@@ -1,6 +1,6 @@
 class ApiPaths {
   static const String baseUrl =
-      'https://moi-app-e6aghyara9b6cufr.westcentralus-01.azurewebsites.net';
+      'https://moi-app-v2-c0bxdabgf7eteaab.israelcentral-01.azurewebsites.net';
 
   static const String listallReports = '$baseUrl/api/v1/reports/';
 

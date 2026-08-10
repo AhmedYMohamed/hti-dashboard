@@ -8,7 +8,7 @@ class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginInitialState());
 
   Future<void> loginUser({
-    required String email,
+    required String nationalId,
     required String password,
   }) async {
     emit(LoginLoadingState());
@@ -20,7 +20,7 @@ class LoginCubit extends Cubit<LoginState> {
         ApiPaths.login,
         data: {
           'grant_type': 'password',
-          'username': email,
+          'username': nationalId,
           'password': password,
           'scope': '',
           'client_id': '',

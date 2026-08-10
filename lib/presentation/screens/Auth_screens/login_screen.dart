@@ -21,7 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isloading = false;
   final formkey = GlobalKey<FormState>();
 
-  TextEditingController emailController = TextEditingController();
+  TextEditingController nationalIdController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
   bool _obscurePassword = true;
@@ -121,18 +121,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // Email Field
+                      // National ID Field
                       TextFormField(
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your email';
+                            return 'Please enter your National ID';
+                          }
+                          if (value.length != 14 || int.tryParse(value) == null) {
+                            return 'National ID must be exactly 14 digits';
                           }
                           return null;
                         },
-                        controller: emailController,
-                        keyboardType: TextInputType.emailAddress,
+                        controller: nationalIdController,
+                        keyboardType: TextInputType.number,
                         decoration: InputDecoration(
-                          hintText: 'Enter Email',
+                          hintText: 'Enter National ID',
                           hintStyle: TextStyle(
                             fontFamily: 'inter',
                             fontSize: 18,
@@ -140,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             color: Color(0xff77767C),
                           ),
                           prefixIcon: Icon(
-                            Icons.email_outlined,
+                            Icons.badge_outlined,
                             color: Color(0xffC1C1C3),
                           ),
 
@@ -197,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: () {
                               if (formkey.currentState!.validate()) {
                                 context.read<LoginCubit>().loginUser(
-                                  email: emailController.text,
+                                  nationalId: nationalIdController.text,
                                   password: passwordController.text,
                                 );
                               }

@@ -60,6 +60,7 @@ class SignUpCubit extends Cubit<SignUpState> {
 
   Future createNewUser({
     required String email,
+    required String nationalId,
     required String password,
     required String phoneNumber,
     String? role,
@@ -67,6 +68,11 @@ class SignUpCubit extends Cubit<SignUpState> {
     emit(SignUpLoadingState());
 
     // Pre-validation
+    if (nationalId.length != 14 || int.tryParse(nationalId) == null) {
+      emit(SignUpErrorState(error: 'National ID must be exactly 14 digits'));
+      return;
+    }
+
     if (!email.contains('@')) {
       emit(SignUpErrorState(error: 'Invalid email'));
       return;
@@ -88,6 +94,7 @@ class SignUpCubit extends Cubit<SignUpState> {
         ApiPaths.signup,
         data: {
           'email': email,
+          'nationalId': nationalId,
           'password': password,
           'phoneNumber': phoneNumber,
           'role': role ?? 'citizen',
